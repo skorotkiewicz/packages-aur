@@ -1,6 +1,6 @@
 pkgbase = craft-launcher-bin
 	pkgdesc = Install, update and launch Craft apps (prebuilt binaries)
-	pkgver = 0.20.3
+	pkgver = 0.20.4
 	pkgrel = 1
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
@@ -25,26 +25,26 @@ pkgbase = craft-launcher-bin
 	depends = libxkbcommon-x11
 	depends = wayland
 	optdepends = flatpak: install Craft apps
-	provides = craft-launcher=0.20.3
-	provides = artcraft-launcher=0.20.3
+	provides = craft-launcher=0.20.4
+	provides = artcraft-launcher=0.20.4
 	conflicts = craft-launcher
 	conflicts = artcraft-launcher
 	conflicts = artcraft-launcher-git
 	options = !strip
 	options = !debug
-	source = craft-launcher-0.20.3-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.3/docs/brand/LICENSE-brand.txt
-	source = craft-launcher-0.20.3-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.3/assets/fonts/OFL-Inter.txt
-	source = craft-launcher-0.20.3-OFL-Archivo.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.3/assets/fonts/OFL-Archivo.txt
-	source = craft-launcher-0.20.3-OFL-GeistMono.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.3/assets/fonts/OFL-GeistMono.txt
+	source = craft-launcher-0.20.4-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.4/docs/brand/LICENSE-brand.txt
+	source = craft-launcher-0.20.4-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.4/assets/fonts/OFL-Inter.txt
+	source = craft-launcher-0.20.4-OFL-Archivo.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.4/assets/fonts/OFL-Archivo.txt
+	source = craft-launcher-0.20.4-OFL-GeistMono.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.20.4/assets/fonts/OFL-GeistMono.txt
 	sha256sums = f30eefd1d7c2c950c89b8e426febd33b5b08908dc5090fd75e45ad993977a691
 	sha256sums = 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a
 	sha256sums = 108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b
 	sha256sums = 1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f
-	source_x86_64 = https://github.com/storytold/craft-launcher/releases/download/v0.20.3/artcraft-launcher-0.20.3-linux-x86_64.tar.gz
-	sha256sums_x86_64 = aa7e49b45da502585d877f457c3cf8ad3b19c1cd2beb5cb8d01ae929314779ab
-	source_aarch64 = https://github.com/storytold/craft-launcher/releases/download/v0.20.3/artcraft-launcher-0.20.3-linux-aarch64.tar.gz
+	source_x86_64 = https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b647764a514b9f3bb7eccd6db3938534e9a293a044df086935261d765143aa65
+	source_aarch64 = https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-linux-aarch64.tar.gz
 	depends_aarch64 = libxcb
 	optdepends_aarch64 = vulkan-icd-loader: GPU-accelerated rendering
-	sha256sums_aarch64 = 163b3cc1303dd9a4613b9cb979d7e7cf6f472268df67de176c0dbacca0405b7d
+	sha256sums_aarch64 = b4219f2310742461222ffc042a02aad80aa8450ce3bb9e5671238ae19664faac
 
 pkgname = craft-launcher-bin
