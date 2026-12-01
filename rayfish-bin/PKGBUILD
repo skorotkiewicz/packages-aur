@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=rayfish-bin
-pkgver=0.5.19
+pkgver=0.5.20
 pkgrel=1
 pkgdesc="P2P mesh VPN powered by iroh"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ options=(!strip)
 source_x86_64=("ray-linux-x86_64-$pkgver::$url/releases/download/v$pkgver/ray-linux-x86_64")
 source_aarch64=("ray-linux-aarch64-$pkgver::$url/releases/download/v$pkgver/ray-linux-aarch64")
 
-sha256sums_x86_64=('9621b521eab19910c60a119447b9e1752b56cd65a1afae5d878274c54d43c8fe')
-sha256sums_aarch64=('c3d36a7971617548a78adf45ea75532b13444c00a1702f0d93c6021806c492ce')
+sha256sums_x86_64=('6322d4d6c68056481356f429abd9696ae2661213ef834d5f8b2d4cf0eed70603')
+sha256sums_aarch64=('3fee478a6bb1b82e13d300bf03b710edf91ba6332e9ea632b7ab40baa4036fbb')
 
 package() {
   install -Dm755 "$srcdir/ray-linux-$CARCH-$pkgver" "$pkgdir/usr/bin/ray"
