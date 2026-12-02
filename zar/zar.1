@@ -1,19 +1,27 @@
 .nh
-.TH ZAR(1)
+.TH zar 1 "December 2026" zar "User Manuals"
+
 .SH NAME
 zar - ZAR archive tool (zarc, zarg, zarmount, zarmcp, zcopy)
 
+
 .SH SYNOPSIS
-\fBzar\fP [\fIOPTIONS\fP] \fI\fP
+\fBzarc\fP \fICOMMAND\fP [\fIOPTIONS\fP] [\fIPATH\fP ...]
+
+.PP
+\fBzarg\fP [\fIARCHIVE\fP]
+
+.PP
+\fBzarmount\fP \fIARCHIVE\fP \fIMOUNTPOINT\fP
+
+.PP
+\fBzarmcp\fP [\fIOPTIONS\fP]
+
+.PP
+\fBzcopy\fP [\fIOPTIONS\fP] \fISOURCE\fP \fIDESTINATION\fP
+
 
 .SH DESCRIPTION
-\fBzar\fP
-
-.PP
-Copyright (c) 2026 Martin Bammer mrbm74@gmail.com
-\[la]mailto:mrbm74@gmail.com\[ra] - licensed under MIT OR Apache-2.0
-
-.PP
 ZAR is a modern replacement for tar/zip/7z with fast parallel zstd compression,
 instant random access, commit-based history, deduplication, FUSE mounting
 and streaming support.
@@ -22,8 +30,8 @@ and streaming support.
 This package provides five commands:
 .TP
 \fBzarc\fP
-Command-line archiver: create, add, remove, extract, list, info, grep, join,
-encrypt, decrypt, check, convert, meta, rename, remove-commits.
+Command-line archiver: create, add, remove, extract, list, info, grep,
+join, encrypt, decrypt, check, convert, meta, rename, remove-commits.
 
 .TP
 \fBzarg\fP
@@ -40,9 +48,11 @@ MCP server for AI clients to inspect and manage ZAR archives.
 
 .TP
 \fBzcopy\fP
-Network copy tool: sync missing/newer files or send a complete packed archive.
+Network copy tool: sync missing/newer files or send a complete packed
+archive.
 
-.SH QUICK START
+
+.SH EXAMPLES
 Create an archive:
 
 .EX
@@ -71,7 +81,7 @@ zarc extract backup.zar
 .EE
 
 .PP
-Extract a specific file:
+Extract only text files:
 
 .EX
 zarc extract backup.zar --include '*.txt'
@@ -85,25 +95,37 @@ zarc info backup.zar
 .EE
 
 .PP
-Open GUI:
+Open the GUI:
 
 .EX
 zarg backup.zar
 .EE
 
 .PP
-Mount as read-only FUSE filesystem:
+Mount as a read-only FUSE filesystem:
 
 .EX
 mkdir /mnt/zarmount
 zarmount backup.zar /mnt/zarmount
 .EE
 
+
 .SH DOCUMENTATION
-Full documentation: https://nsh.dev/docs/zar
+Full documentation: 
+\[la]https://nsh.dev/docs/zar\[ra]
 
 .PP
-CLI guide: https://github.com/brmmm3/zar-rs/tree/master/zarlib-cli
+CLI guide: 
+\[la]https://github.com/brmmm3/zar\-rs/tree/master/zarlib\-cli\[ra]
+
 
 .SH SEE ALSO
 \fBzarc\fP(1), \fBzarg\fP(1), \fBzarmount\fP(1), \fBzarmcp\fP(1), \fBzcopy\fP(1)
+
+
+.SH AUTHOR
+Martin Bammer (mrbm74@gmail.com)
+
+
+.SH LICENSE
+Copyright (c) 2026 Martin Bammer. Licensed under MIT OR Apache-2.0.
