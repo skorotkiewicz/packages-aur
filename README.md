@@ -9,6 +9,7 @@ atto-editor-git  Original Atto Emacs-like terminal editor
 atto-netbsd-git  NetBSD Atto Emacs-like terminal editor
 convex-bin     Convex backend and dashboard
 nsh-cli-bin    nsh CLI: build, run, and package native-shell apps
+zar            ZAR archive tool (zarc, zarg, zarmount, zarmcp, zcopy)
 epic-lore-bin  Epic Games Lore binaries
 gossamer       Gossamer language toolchain
 lemon-studio-git  Lemon Studio digital audio workstation, pre-alpha
@@ -78,6 +79,7 @@ paru -S pi-bin filmcraft-bin
 (cd atto-netbsd-git && makepkg -si)
 (cd convex-bin && makepkg -si)
 (cd nsh-cli-bin && makepkg -si)
+(cd zar && makepkg -si)
 (cd epic-lore-bin && makepkg -si)
 (cd gossamer && makepkg -si)
 (cd lemon-studio-git && makepkg -si)
