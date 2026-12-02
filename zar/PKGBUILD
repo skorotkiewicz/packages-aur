@@ -15,7 +15,6 @@ source=("zar-LICENSE-APACHE-$pkgver::https://raw.githubusercontent.com/brmmm3/za
         "zar-LICENSE-MIT-$pkgver::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-MIT")
 source_x86_64=("zar-rs-$pkgver-x86_64.tar.gz::$_release/zar-rs-linux-x86_64.tar.gz")
 source_aarch64=("zar-rs-$pkgver-aarch64.tar.gz::$_release/zar-rs-linux-aarch64.tar.gz")
-noextract=("zar-rs-$pkgver-x86_64.tar.gz" "zar-rs-$pkgver-aarch64.tar.gz")
 sha256sums=('SKIP' 'SKIP')
 sha256sums_x86_64=('SKIP')
 sha256sums_aarch64=('SKIP')
