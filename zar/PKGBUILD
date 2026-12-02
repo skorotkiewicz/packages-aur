@@ -1,12 +1,13 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=zar
 pkgver=0.18.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/brmmm3/zar-rs'
 license=('MIT' 'Apache-2.0')
 depends=('gcc-libs' 'glibc' 'libxcb')
+makedepends=('help2man')
 options=(!strip !debug)
 install=zar.install
 
@@ -27,6 +28,8 @@ package() {
   local binaries=(zarc zarg zarmount zarmcp zcopy)
   for bin in "${binaries[@]}"; do
     install -Dm755 "$bin" "$pkgdir/usr/bin/$bin"
+    help2man -N --no-discard-stderr --version-string="$pkgver" -n "ZAR archive tool" -o "$bin.1" ./$bin
+    install -Dm644 "$bin.1" "$pkgdir/usr/share/man/man1/$bin.1"
   done
 
   install -Dm644 "$srcdir/zar-LICENSE-APACHE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
