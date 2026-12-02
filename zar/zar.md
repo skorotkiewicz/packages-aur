@@ -47,40 +47,38 @@ This package provides five commands:
 
 Create an archive:
 
-    zarc create backup.zar documents/
+:    zarc create backup.zar documents/
 
 Add files later:
 
-    zarc add backup.zar new-file.txt
+:    zarc add backup.zar new-file.txt
 
 List contents:
 
-    zarc list backup.zar
+:    zarc list backup.zar
 
 Extract all files:
 
-    zarc extract backup.zar
+:    zarc extract backup.zar
 
 Extract only text files:
 
-    zarc extract backup.zar --include '*.txt'
+:    zarc extract backup.zar --include '*.txt'
 
 View history:
 
-    zarc info backup.zar
+:    zarc info backup.zar
 
 Open the GUI:
 
-    zarg backup.zar
+:    zarg backup.zar
 
 Mount as a read-only FUSE filesystem:
 
-    mkdir /mnt/zarmount
+:    mkdir /mnt/zarmount  
     zarmount backup.zar /mnt/zarmount
 
 # DOCUMENTATION
-
-Full documentation: <https://nsh.dev/docs/zar>
 
 CLI guide: <https://github.com/brmmm3/zar-rs/tree/master/zarlib-cli>
 
