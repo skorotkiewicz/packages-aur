@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=romacs-bin
 pkgver=0.1.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Extensible text editor (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/romacs-org/romacs'
