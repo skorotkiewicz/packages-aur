@@ -13,7 +13,7 @@ _release="$url/releases/download/v$pkgver"
 source=("romacs-$pkgver-linux-x86_64.tar.gz::$_release/romacs-x86_64-linux.tar.gz"
         "romacs.sh")
 sha256sums=('fb433bc19a756292087f8aa3128b15840d9ba0fd87a3d60d1cafe481323da202'
-            'SKIP')
+            'ceb74df3be332f0c6f2f5b5ca96cbc476c70603c45a8b8b64091ab90db0ec5b7')
 
 package() {
   cd "$srcdir/romacs-x86_64-linux"
