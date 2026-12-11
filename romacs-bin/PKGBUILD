@@ -15,7 +15,7 @@ source=("romacs-$pkgver-linux-x86_64.tar.gz::$_release/romacs-x86_64-linux.tar.g
         "romacs-$pkgver-source.tar.gz::$_source"
         "romacs.sh")
 sha256sums=('fb433bc19a756292087f8aa3128b15840d9ba0fd87a3d60d1cafe481323da202'
-            'SKIP'
+            'c979b310646f6b6cc799bf70cee6448bb3ef5c1712e2989546d6d752a7e479c0'
             'ceb74df3be332f0c6f2f5b5ca96cbc476c70603c45a8b8b64091ab90db0ec5b7')
 
 package() {
