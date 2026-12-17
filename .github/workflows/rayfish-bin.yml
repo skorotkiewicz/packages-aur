@@ -41,9 +41,11 @@ jobs:
 
       - name: Get current and latest versions
         id: versions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           current_ver=$(grep -oP '^pkgver=\K.*' rayfish-bin/PKGBUILD)
-          latest_ver=$(curl -fsSL https://api.github.com/repos/rayfish/rayfish/releases/latest | jq -r '.tag_name' | sed 's/^v//')
+          latest_ver=$(curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/rayfish/rayfish/releases/latest | jq -r '.tag_name' | sed 's/^v//')
           changed=false
           if [ "$current_ver" != "$latest_ver" ]; then
             changed=true
