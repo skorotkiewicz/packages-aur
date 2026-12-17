@@ -3,33 +3,39 @@ pkgname=craft-launcher-bin
 _pkgname=${pkgname%-bin}
 _distname=artcraft-launcher
 pkgver=0.21.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Install, update and launch Craft apps (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
 url="https://github.com/storytold/$_pkgname"
-license=('MIT OR Apache-2.0' 'OFL-1.1' 'CC0-1.0' 'CC-BY-4.0' 'ISC'
-         'Ubuntu-font-1.0' 'Bitstream-Vera' 'LicenseRef-ArtCraft-brand')
-depends=('dbus' 'glibc>=2.35' 'hicolor-icon-theme' 'libgcc' 'libglvnd'
+license=('MIT' 'Apache-2.0' 'OFL-1.1' 'CC0-1.0' 'CC-BY-4.0' 'ISC'
+         'Ubuntu-font-1.0' 'Bitstream-Vera' 'LicenseRef-ArtCraft-brand' 'Zlib')
+depends=('dbus' 'fontconfig' 'glibc>=2.35' 'hicolor-icon-theme' 'libgcc' 'libglvnd'
          'libx11' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11'
          'wayland')
 depends_aarch64=('libxcb')
-optdepends=('flatpak: install Craft apps')
+optdepends=('flatpak: install Craft apps'
+            'zenity: file dialogs when no desktop portal is available')
 optdepends_aarch64=('vulkan-icd-loader: GPU-accelerated rendering')
 provides=("$_pkgname=$pkgver" "$_distname=$pkgver")
 conflicts=("$_pkgname" "$_distname" "$_distname-git")
 options=(!strip !debug)
 
 _raw="https://raw.githubusercontent.com/storytold/$_pkgname/v$pkgver"
+_egui_fonts_ver=0.37.0
 source=("$_pkgname-$pkgver-LICENSE-brand.txt::$_raw/docs/brand/LICENSE-brand.txt"
         "$_pkgname-$pkgver-OFL-Inter.txt::$_raw/assets/fonts/OFL-Inter.txt"
         "$_pkgname-$pkgver-OFL-Archivo.txt::$_raw/assets/fonts/OFL-Archivo.txt"
-        "$_pkgname-$pkgver-OFL-GeistMono.txt::$_raw/assets/fonts/OFL-GeistMono.txt")
+        "$_pkgname-$pkgver-OFL-GeistMono.txt::$_raw/assets/fonts/OFL-GeistMono.txt"
+        "$_pkgname-$pkgver-OFL-Figtree.txt::$_raw/assets/fonts/OFL-Figtree.txt"
+        "epaint_default_fonts-$_egui_fonts_ver.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-$_egui_fonts_ver.crate")
 source_x86_64=("$url/releases/download/v$pkgver/$_distname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_distname-$pkgver-linux-aarch64.tar.gz")
 sha256sums=('f30eefd1d7c2c950c89b8e426febd33b5b08908dc5090fd75e45ad993977a691'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             '108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b'
-            '1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f')
+            '1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f'
+            'bb272dfcd8801eb31fb98fe51828f76f0e41ac82f89256101df8021aa3d30ce2'
+            'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
 sha256sums_x86_64=('d9cef6c93b77bafb02ff326ab22d25fb515bf308983ebf2bb3b3c03a4189e774')
 sha256sums_aarch64=('2b4777c87bb41f6c7878fa0783f712c38fa6559bd7ab0bd62278c0c5c8680c6c')
 
@@ -41,9 +47,14 @@ package() {
   cp -a --no-preserve=ownership share "$pkgdir/usr/"
 
   local _licenses="$pkgdir/usr/share/licenses/$pkgname"
+  local _egui_fonts="$srcdir/epaint_default_fonts-$_egui_fonts_ver/fonts"
   install -Dm644 "share/doc/$_distname/"{LICENSE-APACHE,LICENSE-MIT,NOTICE} -t "$_licenses/"
   local _file
-  for _file in LICENSE-brand.txt OFL-{Inter,Archivo,GeistMono}.txt; do
+  for _file in LICENSE-brand.txt OFL-{Inter,Archivo,GeistMono,Figtree}.txt; do
     install -Dm644 "$srcdir/$_pkgname-$pkgver-$_file" "$_licenses/$_file"
   done
+  install -Dm644 "$_egui_fonts/OFL.txt" "$_licenses/egui-NotoEmoji-OFL.txt"
+  install -Dm644 "$_egui_fonts/UFL.txt" "$_licenses/egui-Ubuntu-UFL.txt"
+  install -Dm644 "$_egui_fonts/Hack-Regular.txt" "$_licenses/egui-Hack.txt"
+  install -Dm644 "$_egui_fonts/emoji-icon-font-mit-license.txt" "$_licenses/egui-emoji-icon-font-MIT.txt"
 }
