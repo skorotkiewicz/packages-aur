@@ -41,9 +41,11 @@ jobs:
 
       - name: Get current and latest versions
         id: versions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           current_ver=$(grep -oP '^pkgver=\K.*' artcraft/effectcraft-bin/PKGBUILD)
-          latest_ver=$(curl -fsSL --max-time 21600 https://api.github.com/repos/storytold/effectcraft/releases/latest | jq -er '.tag_name' | sed 's/^v//')
+          latest_ver=$(curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" --max-time 21600 https://api.github.com/repos/storytold/effectcraft/releases/latest | jq -er '.tag_name' | sed 's/^v//')
           changed=false
           if [ "$current_ver" != "$latest_ver" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             changed=true
