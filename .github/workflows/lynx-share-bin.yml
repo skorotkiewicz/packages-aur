@@ -40,10 +40,12 @@ jobs:
 
       - name: Get current and latest versions
         id: versions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           current_ver=$(grep -oP '^pkgver=\K.*' lynx-share-bin/PKGBUILD)
           # Include prereleases; GitHub's /latest endpoint omits alpha releases.
-          latest_tag=$(curl -fsSL 'https://api.github.com/repos/Ka1-S/LYNX/releases?per_page=20' | jq -er '[.[] | select(.draft == false) | select(any(.assets[]; .name | endswith("-linux-x86_64.tar.gz")))] | first | .tag_name | select(type == "string" and length > 0)')
+          latest_tag=$(curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" 'https://api.github.com/repos/Ka1-S/LYNX/releases?per_page=20' | jq -er '[.[] | select(.draft == false) | select(any(.assets[]; .name | endswith("-linux-x86_64.tar.gz")))] | first | .tag_name | select(type == "string" and length > 0)')
           case "$latest_tag" in
             *[!a-zA-Z0-9._+-]*) echo "Invalid release tag: $latest_tag" >&2; exit 1 ;;
           esac
