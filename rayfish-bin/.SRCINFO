@@ -1,6 +1,6 @@
 pkgbase = rayfish-bin
 	pkgdesc = P2P mesh VPN powered by iroh
-	pkgver = 0.5.22
+	pkgver = 0.5.23
 	pkgrel = 1
 	url = https://github.com/rayfish/rayfish
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = rayfish-bin
 	license = MPL-2.0
 	depends = gcc-libs
 	options = !strip
-	source_x86_64 = ray-linux-x86_64-0.5.22::https://github.com/rayfish/rayfish/releases/download/v0.5.22/ray-linux-x86_64
-	sha256sums_x86_64 = e1d3621ecafa1fea4903c71fdb4e005cd3a4b96b220b76efa104ff67c6abef7a
-	source_aarch64 = ray-linux-aarch64-0.5.22::https://github.com/rayfish/rayfish/releases/download/v0.5.22/ray-linux-aarch64
-	sha256sums_aarch64 = e39df349254f68c44e05e38319c9eb4d91e7aabea426488ccdb50d389b059676
+	source_x86_64 = ray-linux-x86_64-0.5.23::https://github.com/rayfish/rayfish/releases/download/v0.5.23/ray-linux-x86_64
+	sha256sums_x86_64 = 1d2baa7b9b796156e6eed83afb4d516af1f8bc57f18e78c4cfac94f7d0d74344
+	source_aarch64 = ray-linux-aarch64-0.5.23::https://github.com/rayfish/rayfish/releases/download/v0.5.23/ray-linux-aarch64
+	sha256sums_aarch64 = d894fd8892ec9a1e13d4126d68a183d67eed9c5c56651ccda9514f1dbed0be70
 
 pkgname = rayfish-bin
