@@ -1,7 +1,7 @@
 pkgbase = craft-launcher-bin
 	pkgdesc = Install, update and launch Craft apps (prebuilt binaries)
-	pkgver = 0.21.0
-	pkgrel = 2
+	pkgver = 0.21.1
+	pkgrel = 1
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
 	arch = aarch64
@@ -29,18 +29,18 @@ pkgbase = craft-launcher-bin
 	depends = wayland
 	optdepends = flatpak: install Craft apps
 	optdepends = zenity: file dialogs when no desktop portal is available
-	provides = craft-launcher=0.21.0
-	provides = artcraft-launcher=0.21.0
+	provides = craft-launcher=0.21.1
+	provides = artcraft-launcher=0.21.1
 	conflicts = craft-launcher
 	conflicts = artcraft-launcher
 	conflicts = artcraft-launcher-git
 	options = !strip
 	options = !debug
-	source = craft-launcher-0.21.0-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.0/docs/brand/LICENSE-brand.txt
-	source = craft-launcher-0.21.0-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.0/assets/fonts/OFL-Inter.txt
-	source = craft-launcher-0.21.0-OFL-Archivo.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.0/assets/fonts/OFL-Archivo.txt
-	source = craft-launcher-0.21.0-OFL-GeistMono.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.0/assets/fonts/OFL-GeistMono.txt
-	source = craft-launcher-0.21.0-OFL-Figtree.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.0/assets/fonts/OFL-Figtree.txt
+	source = craft-launcher-0.21.1-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.1/docs/brand/LICENSE-brand.txt
+	source = craft-launcher-0.21.1-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.1/assets/fonts/OFL-Inter.txt
+	source = craft-launcher-0.21.1-OFL-Archivo.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.1/assets/fonts/OFL-Archivo.txt
+	source = craft-launcher-0.21.1-OFL-GeistMono.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.1/assets/fonts/OFL-GeistMono.txt
+	source = craft-launcher-0.21.1-OFL-Figtree.txt::https://raw.githubusercontent.com/storytold/craft-launcher/v0.21.1/assets/fonts/OFL-Figtree.txt
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	sha256sums = f30eefd1d7c2c950c89b8e426febd33b5b08908dc5090fd75e45ad993977a691
 	sha256sums = 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a
@@ -48,11 +48,11 @@ pkgbase = craft-launcher-bin
 	sha256sums = 1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f
 	sha256sums = bb272dfcd8801eb31fb98fe51828f76f0e41ac82f89256101df8021aa3d30ce2
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
-	source_x86_64 = https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = d9cef6c93b77bafb02ff326ab22d25fb515bf308983ebf2bb3b3c03a4189e774
-	source_aarch64 = https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-aarch64.tar.gz
+	source_x86_64 = https://github.com/storytold/craft-launcher/releases/download/v0.21.1/artcraft-launcher-0.21.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = a813c5a6c52d633e453827fe396e78d1185bc70613450de47761988cc836b527
+	source_aarch64 = https://github.com/storytold/craft-launcher/releases/download/v0.21.1/artcraft-launcher-0.21.1-linux-aarch64.tar.gz
 	depends_aarch64 = libxcb
 	optdepends_aarch64 = vulkan-icd-loader: GPU-accelerated rendering
-	sha256sums_aarch64 = 2b4777c87bb41f6c7878fa0783f712c38fa6559bd7ab0bd62278c0c5c8680c6c
+	sha256sums_aarch64 = 5020384a9c5ee83dcc56e907e58b82333589f571bf15ab22ef253a8a6b4d69d5
 
 pkgname = craft-launcher-bin
