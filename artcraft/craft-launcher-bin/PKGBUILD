@@ -2,7 +2,7 @@
 pkgname=craft-launcher-bin
 _pkgname=${pkgname%-bin}
 _distname=artcraft-launcher
-pkgver=0.21.1
+pkgver=0.21.2
 pkgrel=1
 pkgdesc='Install, update and launch Craft apps (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -36,8 +36,8 @@ sha256sums=('f30eefd1d7c2c950c89b8e426febd33b5b08908dc5090fd75e45ad993977a691'
             '1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f'
             'bb272dfcd8801eb31fb98fe51828f76f0e41ac82f89256101df8021aa3d30ce2'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
-sha256sums_x86_64=('a813c5a6c52d633e453827fe396e78d1185bc70613450de47761988cc836b527')
-sha256sums_aarch64=('5020384a9c5ee83dcc56e907e58b82333589f571bf15ab22ef253a8a6b4d69d5')
+sha256sums_x86_64=('c7e5c6ee725fef26c7ace803c0981573a1be35663d686cd023fa3591d976a2f9')
+sha256sums_aarch64=('f85be0cbf030a67452a9de9023a063440c57ccbc8d0c007663f808ef48c3e7d1')
 
 package() {
   cd "$srcdir/$_distname-$pkgver-linux-$CARCH"
