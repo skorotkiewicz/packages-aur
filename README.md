@@ -12,6 +12,7 @@ nsh-cli-bin    nsh CLI: build, run, and package native-shell apps
 zar            ZAR archive tool (zarc, zarg, zarmount, zarmcp, zcopy)
 plays-bin      Plays multi-file video/audio player
 romacs-bin     Romacs extensible text editor
+blood-lang-bin Self-hosting systems language written in Blood
 epic-lore-bin  Epic Games Lore binaries
 gossamer       Gossamer language toolchain
 lemon-studio-git  Lemon Studio digital audio workstation, pre-alpha
@@ -84,6 +85,7 @@ paru -S pi-bin filmcraft-bin
 (cd zar && makepkg -si)
 (cd plays-bin && makepkg -si)
 (cd romacs-bin && makepkg -si)
+(cd blood-lang-bin && makepkg -si)
 (cd epic-lore-bin && makepkg -si)
 (cd gossamer && makepkg -si)
 (cd lemon-studio-git && makepkg -si)
